@@ -459,7 +459,7 @@
 		"openAccount": "My account",
 		"createAccount": "Create account",
 		"download": "Download launcher",
-		"steamDeckHint": "On Steam Deck, use the AppImage without sudo: run it in Desktop Mode, then choose Install and add to Steam in launcher settings. The Arch package is for systems with an available pacman installation.",
+		"steamDeckHint": "Installing the .pacman package on SteamOS requires write access to the system partition. You can run the AppImage in Desktop Mode without sudo, then choose Install and add to Steam in the launcher settings.",
 		"welcome": "Hello, {{name}}.",
 		"accountIntro": "Make your character your own, then get back to your adventure.",
 		"skinHint": "Upload and preview",

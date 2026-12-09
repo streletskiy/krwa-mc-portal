@@ -23,7 +23,7 @@
 		"openAccount": "Moje konto",
 		"createAccount": "Utwórz konto",
 		"download": "Pobierz launcher",
-		"steamDeckHint": "Na Steam Deck użyj AppImage bez sudo: uruchom go w trybie pulpitu, a następnie wybierz Zainstaluj i dodaj do Steam w ustawieniach launchera. Pakiet Arch jest przeznaczony dla systemów z dostępnym pacman.",
+		"steamDeckHint": "Instalacja pakietu .pacman w SteamOS wymaga dostępu do zapisu na partycji systemowej. AppImage możesz uruchomić bez sudo w trybie pulpitu, a następnie wybrać opcję Zainstaluj i dodaj do Steam w ustawieniach launchera.",
 		"welcome": "Cześć, {{name}}.",
 		"accountIntro": "Twój skin i dane logowania w jednym miejscu.",
 		"changePassword": "Zmień hasło",

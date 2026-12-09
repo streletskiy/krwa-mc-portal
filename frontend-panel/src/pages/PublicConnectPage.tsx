@@ -45,16 +45,15 @@ export default function PublicConnectPage() {
 									<strong>Windows</strong>
 									<span>10 / 11 · x64</span>
 								</a>
-								<a className="player-platform" href={`${downloads}/linux`}>
-									<Icon name="Download" className="size-5" />
-									<strong>Linux · AppImage</strong>
-									<span>x64</span>
-								</a>
-
 								<a className="player-platform" href={`${downloads}/linux-arch`}>
 									<Icon name="Download" className="size-5" />
 									<strong>Steam Deck / Arch Linux</strong>
 									<span>Pacman · x64</span>
+								</a>
+								<a className="player-platform" href={`${downloads}/linux`}>
+									<Icon name="Download" className="size-5" />
+									<strong>Steam Deck / Linux</strong>
+									<span>AppImage · x64</span>
 								</a>
 								<a className="player-platform" href={`${downloads}/macos`}>
 									<Icon name="Download" className="size-5" />
