@@ -90,7 +90,7 @@ http = "1"
 image = { version = "0.25.10", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
 ipnet = "2.12.0"
 jsonwebtoken = { version = "10", features = ["aws_lc_rs"] }
-lettre = { version = "0.11.24", default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls"] }
+lettre = { version = "0.11.26", default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls"] }
 md-5 = "0.11"
 migration = { version = "0.1.0", path = "migration" }
 moka = { version = "0.12.15", features = ["future"] }
