@@ -56,7 +56,7 @@ RUN --mount=type=cache,id=aster-cargo-registry,target=/usr/local/cargo/registry 
     cp target/release/aster_yggdrasil /build/aster_yggdrasil
 
 # Stage 3: Alpine runtime
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates wget && \
     addgroup -S -g 10001 aster && \
