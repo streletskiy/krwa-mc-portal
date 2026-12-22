@@ -43,10 +43,6 @@ html:has(.admin-shell) {
 	border-right: 1px solid var(--border);
 	box-shadow: none;
 }
-.admin-shell [data-slot^="shell-"] nav a[aria-current="page"] {
-	background: #373842;
-	color: #fff;
-}
 .admin-shell main {
 	min-width: 0;
 }
@@ -73,6 +69,26 @@ html:has(.admin-shell) {
 .workspace-list li + li {
 	border-top: 1px solid var(--border);
 }
+.account-shortcuts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: -8px 0 20px;
+}
+.account-shortcuts a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid var(--border);
+	background: var(--card);
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+.player-other-downloads a {
+	max-width: 320px;
+}
 .workspace-list li a {
 	display: flex;
 	align-items: center;
@@ -82,9 +98,10 @@ html:has(.admin-shell) {
 	padding: 8px 4px;
 	overflow-wrap: anywhere;
 }
-.workspace-list li a:hover {
-	color: var(--primary);
-	background: var(--accent);
+@media (max-width: 700px) {
+	.workspace-list li a {
+		align-items: flex-start;
+	}
 }
 .workspace-list small {
 	display: block;
@@ -125,25 +142,10 @@ html:has(.admin-shell) {
 	gap: 4px 16px;
 }
 .player-shell .account-navigation a,
-.account-shortcuts a,
 .player-other-downloads summary {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
-}
-.account-shortcuts {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin: -8px 0 20px;
-}
-.account-shortcuts a {
-	padding: 0 14px;
-	border: 1px solid var(--border);
-	background: var(--card);
-	border-radius: 8px;
-	font-size: 14px;
-	font-weight: 600;
 }
 .account-navigation a[aria-current="page"] {
 	border-color: var(--primary);
@@ -158,9 +160,6 @@ html:has(.admin-shell) {
 	font-size: 14px;
 	text-decoration: underline;
 	text-underline-offset: 3px;
-}
-.player-other-downloads a {
-	max-width: 320px;
 }
 .player-start-downloads > div {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -178,11 +177,16 @@ html:has(.admin-shell) {
 	.account-content > section {
 		min-width: 0;
 	}
-	.workspace-list li a {
-		align-items: flex-start;
-	}
 }
 
+.workspace-list li a:hover {
+	color: var(--primary);
+	background: var(--accent);
+}
+.admin-shell [data-slot^="shell-"] nav a[aria-current="page"] {
+	background: #373842;
+	color: #fff;
+}
 .account-wardrobe .account-panel > section:first-child {
 	margin-block-start: 0;
 	border-top: 0;
@@ -218,6 +222,13 @@ html:has(.admin-shell) {
 	.responsive-records tbody {
 		display: block;
 	}
+	.responsive-records tbody tr {
+		display: grid;
+		height: auto;
+		gap: 6px;
+		padding: 12px;
+		border-bottom: 1px solid var(--border);
+	}
 	.responsive-records thead:has(button) tr {
 		display: flex;
 		flex-wrap: wrap;
@@ -232,13 +243,6 @@ html:has(.admin-shell) {
 	}
 	.responsive-records thead:has(button) th:not(:has(button)) {
 		display: none;
-	}
-	.responsive-records tbody tr {
-		display: grid;
-		height: auto;
-		gap: 6px;
-		padding: 12px;
-		border-bottom: 1px solid var(--border);
 	}
 	.responsive-records tbody tr:last-child {
 		border-bottom: 0;

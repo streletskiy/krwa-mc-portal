@@ -179,27 +179,27 @@ test("phone sign-in resumes the scanned device and issues one game session", asy
 	request,
 }) => {
 	await ensureInitialized(page);
-	const username = "Phone" + Date.now().toString(36);
+	const username = `Phone${Date.now().toString(36)}`;
 	const password = "E2e-Device-Passw0rd!";
 	const created = await request.post("/api/v1/auth/register", {
-		data: { username, email: username + "@example.test", password },
+		data: { username, email: `${username}@example.test`, password },
 	});
 	expect(created.ok()).toBe(true);
 	const device = "/api/v1/launcher-device/";
-	const start = await request.post(device + "start", {
+	const start = await request.post(`${device}start`, {
 		data: { client_token: "paired-deck" },
 	});
 	expect(start.ok()).toBe(true);
 	const { code, secret } = await start.json();
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto("/device?code=" + code);
+	await page.goto(`/device?code=${code}`);
 	await expect(page).toHaveURL(/\/login\?/);
 	await page.getByLabel("Email or username").fill(username);
 	await page
 		.getByRole("textbox", { exact: true, name: "Password" })
 		.fill(password);
 	await page.getByRole("button", { name: "Login" }).click();
-	await expect(page).toHaveURL(new RegExp("/device\\?code=" + code + "$"));
+	await expect(page).toHaveURL(new RegExp(`/device\\?code=${code}$`));
 	await expect(
 		page.getByText(code.slice(-6).toUpperCase(), { exact: true }),
 	).toBeVisible();
@@ -207,7 +207,7 @@ test("phone sign-in resumes the scanned device and issues one game session", asy
 	await expect(
 		page.getByRole("status").filter({ hasText: "Approved." }),
 	).toBeVisible();
-	const poll = () => request.post(device + "poll", { data: { code, secret } });
+	const poll = () => request.post(`${device}poll`, { data: { code, secret } });
 	const result = await poll();
 	expect(result.status()).toBe(200);
 	const session = await result.json();

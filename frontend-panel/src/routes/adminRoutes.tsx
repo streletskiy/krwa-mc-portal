@@ -64,7 +64,7 @@ function WorldAdminPage() {
 		<iframe
 			className="block h-[calc(100dvh-5rem)] min-h-96 w-full border-0"
 			title={t("admin.overview.quick.offlineWorlds")}
-			src={"/api/offline-worlds/workspace?" + selection}
+			src={`/api/offline-worlds/workspace?${selection}`}
 		/>
 	);
 }

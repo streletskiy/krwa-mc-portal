@@ -10,10 +10,7 @@ const COUNT_FORMATTER = new Intl.NumberFormat();
 const RESPONSIVE_CONTAINER_RESIZE_DEBOUNCE_MS = 120;
 
 type TrendSeriesKey =
-	| "active_users"
-	| "active_players"
-	| "new_textures"
-	| "yggdrasil_api_calls";
+	"active_users" | "active_players" | "new_textures" | "yggdrasil_api_calls";
 
 interface TrendSeries {
 	badgeClass: string;

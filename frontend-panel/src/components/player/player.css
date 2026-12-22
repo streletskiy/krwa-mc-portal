@@ -224,12 +224,6 @@
 .player-button-secondary:hover {
 	background: var(--muted);
 }
-.player-shell a:focus-visible,
-.player-shell button:focus-visible,
-.player-shell summary:focus-visible {
-	outline: 2px solid var(--primary);
-	outline-offset: 4px;
-}
 .player-actions {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -422,12 +416,18 @@
 	color: var(--action-foreground);
 	box-shadow: none;
 }
-.player-auth .auth-card-transition button[type="submit"]:enabled:hover {
-	background: color-mix(in srgb, var(--primary), var(--foreground) 12%);
+.player-shell a:focus-visible,
+.player-shell button:focus-visible,
+.player-shell summary:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 4px;
 }
 .player-auth .auth-card-transition button[type="submit"]:disabled {
 	background: var(--muted);
 	color: var(--muted-foreground);
+}
+.player-auth .auth-card-transition button[type="submit"]:enabled:hover {
+	background: color-mix(in srgb, var(--primary), var(--foreground) 12%);
 }
 .player-content > .mx-auto {
 	padding: 0;

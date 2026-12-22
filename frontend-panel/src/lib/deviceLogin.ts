@@ -1,6 +1,6 @@
 const key = "portal-launcher-device";
 export function devicePath(code: string | null) {
-	return code && /^[0-9a-f]{32}$/.test(code) ? "/device?code=" + code : "";
+	return code && /^[0-9a-f]{32}$/.test(code) ? `/device?code=${code}` : "";
 }
 export function pendingDevice() {
 	try {

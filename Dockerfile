@@ -3,7 +3,7 @@
 # Stage 1: Build frontend
 FROM node:24-alpine AS frontend
 
-RUN npm install -g bun@1.4.4
+RUN npm install -g bun@1.5.0
 
 WORKDIR /build/frontend-panel
 COPY frontend-panel/package.json frontend-panel/bun.lock ./
@@ -56,7 +56,7 @@ RUN --mount=type=cache,id=aster-cargo-registry,target=/usr/local/cargo/registry 
     cp target/release/aster_yggdrasil /build/aster_yggdrasil
 
 # Stage 3: Alpine runtime
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates wget && \
     addgroup -S -g 10001 aster && \

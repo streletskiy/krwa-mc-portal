@@ -24,7 +24,7 @@ export default function DeviceLoginPage() {
 		const abort = new AbortController();
 		const signal = abort.signal;
 		setStatus("loading");
-		fetch("/api/v1/launcher-device/confirm/" + code, {
+		fetch(`/api/v1/launcher-device/confirm/${code}`, {
 			signal,
 			cache: "no-store",
 		})
@@ -34,7 +34,7 @@ export default function DeviceLoginPage() {
 					location.replace(
 						user?.must_change_password
 							? "/force-password-change"
-							: "/login?returnTo=" + encodeURIComponent(path),
+							: `/login?returnTo=${encodeURIComponent(path)}`,
 					);
 					return;
 				}
@@ -67,7 +67,7 @@ export default function DeviceLoginPage() {
 			});
 			if (response.status === 401) {
 				rememberDevice(code);
-				location.assign("/login?returnTo=" + encodeURIComponent(path));
+				location.assign(`/login?returnTo=${encodeURIComponent(path)}`);
 				return;
 			}
 			setStatus(
@@ -87,7 +87,7 @@ export default function DeviceLoginPage() {
 	return (
 		<main className="mx-auto grid max-w-md gap-5 p-6">
 			<h1 className="text-2xl font-semibold">{t("device.title")}</h1>
-			<p role="status">{t("device." + status)}</p>
+			<p role="status">{t(`device.${status}`)}</p>
 			{status === "confirm" && (
 				<>
 					<strong className="font-mono text-3xl tracking-widest">

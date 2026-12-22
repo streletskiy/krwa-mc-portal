@@ -1,8 +1,5 @@
 type PortalSetting =
-	| "hero-url"
-	| "community-url"
-	| "download-base"
-	| "world-admin-url";
+	"hero-url" | "community-url" | "download-base" | "world-admin-url";
 
 export function portalUrl(key: PortalSetting, fallback = "") {
 	const value = document
@@ -12,7 +9,7 @@ export function portalUrl(key: PortalSetting, fallback = "") {
 	if (
 		key === "world-admin-url" &&
 		(value === "/admin/offline-worlds" ||
-			value === location.origin + "/admin/offline-worlds")
+			value === `${location.origin}/admin/offline-worlds`)
 	)
 		return "/admin/worlds";
 	if (/^\/(?!\/)/.test(value) && !value.includes("\\")) return value;

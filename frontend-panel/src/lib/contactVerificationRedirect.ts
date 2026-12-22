@@ -1,9 +1,5 @@
 export type ContactVerificationRedirectStatus =
-	| "email-changed"
-	| "expired"
-	| "invalid"
-	| "missing"
-	| "register-activated";
+	"email-changed" | "expired" | "invalid" | "missing" | "register-activated";
 
 const CONTACT_VERIFICATION_STATUSES =
 	new Set<ContactVerificationRedirectStatus>([

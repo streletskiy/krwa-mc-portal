@@ -45,8 +45,7 @@ const USER_BAN_SCOPES = [
 ] as const satisfies readonly UserBanScope[];
 
 type BanDialogState =
-	| { mode: "create"; ban?: undefined }
-	| { mode: "edit"; ban: UserBanInfo };
+	{ mode: "create"; ban?: undefined } | { mode: "edit"; ban: UserBanInfo };
 
 type BanFormState = {
 	adminNote: string;
