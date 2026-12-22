@@ -148,13 +148,16 @@ export function useMinecraftProfilesPageController() {
 	}, [loadProfiles]);
 
 	useEffect(() => {
+		const nextQuery = query.trim();
+		if (nextQuery === debouncedQuery) return;
+
 		const timeout = window.setTimeout(() => {
 			dispatch({ type: "profileCursorStack", value: [] });
 			dispatch({ type: "profileNextCursor", value: null });
-			dispatch({ type: "debouncedQuery", value: query.trim() });
+			dispatch({ type: "debouncedQuery", value: nextQuery });
 		}, PROFILE_SEARCH_DEBOUNCE_MS);
 		return () => window.clearTimeout(timeout);
-	}, [dispatch, query]);
+	}, [debouncedQuery, dispatch, query]);
 
 	useEffect(() => {
 		void loadTextures(selectedUuid);
