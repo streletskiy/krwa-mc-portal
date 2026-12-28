@@ -11,7 +11,7 @@ use rsa::pkcs1::DecodeRsaPrivateKey;
 use rsa::pkcs1v15::SigningKey;
 use rsa::pkcs8::{DecodePrivateKey, EncodePrivateKey, EncodePublicKey, LineEnding};
 use rsa::signature::{SignatureEncoding, Signer};
-use rsa::{RsaPrivateKey, RsaPublicKey};
+use rsa::{PrivateKey, PublicKey};
 use sea_orm::ConnectionTrait;
 use sha1::Sha1;
 
@@ -157,7 +157,7 @@ pub async fn ensure_signature_key<C: ConnectionTrait>(db: &C) -> Result<Option<S
 pub fn generate_private_key_pem(bits: usize) -> Result<String> {
     tracing::debug!(bits, "generating yggdrasil signature private key");
     let mut rng = rand::rng();
-    let private_key = RsaPrivateKey::new(&mut rng, bits).map_err(|error| {
+    let private_key = PrivateKey::new(&mut rng, bits).map_err(|error| {
         AsterError::internal_error(format!(
             "failed to generate yggdrasil signature key: {error}"
         ))
@@ -205,7 +205,7 @@ pub async fn sync_public_key_config<C: ConnectionTrait>(
     Ok(public_key)
 }
 
-fn configured_private_key(policy: &RuntimeYggdrasilPolicy) -> Result<Option<RsaPrivateKey>> {
+fn configured_private_key(policy: &RuntimeYggdrasilPolicy) -> Result<Option<PrivateKey>> {
     let pem = policy.signature_private_key.trim();
     if pem.is_empty() {
         return Ok(None);
@@ -214,9 +214,9 @@ fn configured_private_key(policy: &RuntimeYggdrasilPolicy) -> Result<Option<RsaP
     parse_private_key_pem(pem).map(Some)
 }
 
-fn parse_private_key_pem(pem: &str) -> Result<RsaPrivateKey> {
-    RsaPrivateKey::from_pkcs8_pem(pem)
-        .or_else(|_| RsaPrivateKey::from_pkcs1_pem(pem))
+fn parse_private_key_pem(pem: &str) -> Result<PrivateKey> {
+    PrivateKey::from_pkcs8_pem(pem)
+        .or_else(|_| PrivateKey::from_pkcs1_pem(pem))
         .map_err(|error| {
             AsterError::config_error(format!(
                 "invalid yggdrasil signature private key PEM: {error}"
@@ -224,9 +224,9 @@ fn parse_private_key_pem(pem: &str) -> Result<RsaPrivateKey> {
         })
 }
 
-fn public_key_pem(private_key: &RsaPrivateKey) -> Result<String> {
+fn public_key_pem(private_key: &PrivateKey) -> Result<String> {
     tracing::debug!("encoding yggdrasil signature public key pem");
-    let public_key = RsaPublicKey::from(private_key);
+    let public_key = PublicKey::from(private_key);
     public_key
         .to_public_key_pem(LineEnding::LF)
         .map(|pem| pem.to_string())

@@ -4,7 +4,7 @@ use crate::config::{RuntimeConfig, site_url};
 use crate::errors::{AsterError, Result};
 use rsa::pkcs1::{DecodeRsaPrivateKey, DecodeRsaPublicKey};
 use rsa::pkcs8::{DecodePrivateKey, DecodePublicKey};
-use rsa::{RsaPrivateKey, RsaPublicKey};
+use rsa::{PrivateKey, PublicKey};
 use url::Url;
 
 pub use crate::config::definitions::{
@@ -227,9 +227,9 @@ pub fn validate_signature_public_key_config_value(value: &str) -> Result<()> {
     parse_signature_public_key_pem(pem).map(|_| ())
 }
 
-pub fn parse_signature_private_key_pem(pem: &str) -> Result<RsaPrivateKey> {
-    RsaPrivateKey::from_pkcs8_pem(pem)
-        .or_else(|_| RsaPrivateKey::from_pkcs1_pem(pem))
+pub fn parse_signature_private_key_pem(pem: &str) -> Result<PrivateKey> {
+    PrivateKey::from_pkcs8_pem(pem)
+        .or_else(|_| PrivateKey::from_pkcs1_pem(pem))
         .map_err(|error| {
             AsterError::validation_error(format!(
                 "invalid yggdrasil signature private key PEM: {error}"
@@ -237,9 +237,9 @@ pub fn parse_signature_private_key_pem(pem: &str) -> Result<RsaPrivateKey> {
         })
 }
 
-pub fn parse_signature_public_key_pem(pem: &str) -> Result<RsaPublicKey> {
-    RsaPublicKey::from_public_key_pem(pem)
-        .or_else(|_| RsaPublicKey::from_pkcs1_pem(pem))
+pub fn parse_signature_public_key_pem(pem: &str) -> Result<PublicKey> {
+    PublicKey::from_public_key_pem(pem)
+        .or_else(|_| PublicKey::from_pkcs1_pem(pem))
         .map_err(|error| {
             AsterError::validation_error(format!(
                 "invalid yggdrasil signature public key PEM: {error}"
