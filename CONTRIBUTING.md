@@ -83,7 +83,7 @@ bun run build
 
 ### Frontend Conventions
 
-- Type checking: `tsgo` (native-preview), not `tsc`
+- Type checking uses the stable TypeScript 7 compiler (`tsc -b`)
 - Linting: `biome`, not ESLint
 - No TS enums (`erasableSyntaxOnly`), use `as const` objects
 - Type imports must use `import type` (`verbatimModuleSyntax`)

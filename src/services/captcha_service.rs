@@ -9,7 +9,7 @@ use crate::utils::{
     hash, id,
     numbers::{i64_to_u64, u32_to_usize, u64_to_usize},
 };
-use captcha_rs::CaptchaBuilder;
+use captcha_rs::TextEngine;
 use chrono::{DateTime, Duration, Utc};
 use serde::{Deserialize, Serialize};
 #[cfg(all(debug_assertions, feature = "openapi"))]
@@ -119,20 +119,21 @@ fn render_challenge(policy: &RuntimeCaptchaPolicy) -> Result<RenderedCaptchaChal
         render.interference_ellipses,
         "captcha interference ellipses",
     )?;
-    let captcha = CaptchaBuilder::new()
+    let captcha = TextEngine::builder()
         .length(length)
         .chars(CAPTCHA_CHARSET.to_vec())
         .width(180)
         .height(render.height)
         .complexity(render.complexity)
-        .compression(compression)
         .interference_lines(interference_lines)
         .interference_ellipses(interference_ellipses)
         .distortion(render.distortion)
-        .build();
-    let image_base64 = captcha.to_base64();
+        .generate();
+    let image_base64 = captcha
+        .to_jpeg_data_uri(compression)
+        .map_aster_err(AsterError::internal_error)?;
     Ok(RenderedCaptchaChallenge {
-        answer: captcha.text,
+        answer: captcha.answer().to_owned(),
         image_base64,
     })
 }

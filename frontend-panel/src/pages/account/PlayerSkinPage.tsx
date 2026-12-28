@@ -69,7 +69,7 @@ export default function PlayerSkinPage({
 		try {
 			const valid = await validateMinecraftTextureFile(file, "skin", policy);
 			if (!valid.ok) {
-				setError(t(valid.key, valid.values));
+				setError(t(valid.key, valid.values ?? {}));
 				return;
 			}
 			image = await createImageBitmap(file);

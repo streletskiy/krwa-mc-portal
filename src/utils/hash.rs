@@ -3,22 +3,15 @@
 use crate::errors::{AsterError, MapAsterErr, Result};
 use argon2::{
     Argon2,
-    password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
+    password_hash::{PasswordHasher, PasswordVerifier, phc::PasswordHash},
 };
 use sha2::{Digest, Sha256};
 use std::fmt::Write;
-use uuid::Uuid;
-
-fn password_hasher() -> Result<Argon2<'static>> {
-    Ok(Argon2::default())
-}
 
 /// Argon2 密码哈希
 pub fn hash_password(password: &str) -> Result<String> {
-    let salt = SaltString::encode_b64(Uuid::new_v4().as_bytes())
-        .map_aster_err(AsterError::internal_error)?;
-    password_hasher()?
-        .hash_password(password.as_bytes(), &salt)
+    Argon2::default()
+        .hash_password(password.as_bytes())
         .map(|h| h.to_string())
         .map_aster_err(AsterError::internal_error)
 }
@@ -26,7 +19,7 @@ pub fn hash_password(password: &str) -> Result<String> {
 /// 验证密码
 pub fn verify_password(password: &str, hash: &str) -> Result<bool> {
     let parsed = PasswordHash::new(hash).map_aster_err(AsterError::internal_error)?;
-    Ok(password_hasher()?
+    Ok(Argon2::default()
         .verify_password(password.as_bytes(), &parsed)
         .is_ok())
 }

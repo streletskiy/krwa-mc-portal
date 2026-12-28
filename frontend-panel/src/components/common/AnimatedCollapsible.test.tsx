@@ -120,9 +120,7 @@ describe("AnimatedCollapsible", () => {
 			</AnimatedCollapsible>,
 		);
 
-		expect(container.firstElementChild).toHaveStyle({
-			transitionDuration: "0ms",
-		});
+		expect(container.firstElementChild).toHaveStyle("transition-duration: 0s");
 	});
 
 	it("cleans up queued animation frames when unmounted during an opening transition", () => {

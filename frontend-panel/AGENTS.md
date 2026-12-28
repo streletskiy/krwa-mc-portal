@@ -4,7 +4,7 @@ React 前端面板，嵌入 Rust 二进制分发。这里服务的是 Minecraft 
 
 ## 技术栈
 
-- React 19 + TypeScript (`tsgo` native-preview)
+- React 19 + TypeScript 7 (`tsc -b`)
 - Vite 8 + Tailwind CSS 4
 - shadcn/ui 风格组件，Base UI 底层
 - zustand 5

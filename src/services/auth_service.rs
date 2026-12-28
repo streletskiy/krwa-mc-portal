@@ -1948,7 +1948,7 @@ fn create_token(input: CreateTokenInput<'_>) -> Result<CreatedToken> {
     let token = encode(
         &Header::new(Algorithm::HS256),
         &claims,
-        &EncodingKey::from_secret(secret.as_bytes()),
+        &EncodingKey::from_secret(secret.as_bytes())?,
     )
     .map_aster_err(AsterError::internal_error)?;
     Ok(CreatedToken { token, expires_at })
@@ -2000,7 +2000,7 @@ fn decode_claims<S: AppConfigRuntimeState>(state: &S, token: &str) -> Result<Acc
     validation.validate_exp = true;
     decode::<AccessClaims>(
         token,
-        &DecodingKey::from_secret(state.config().auth.jwt_secret.as_bytes()),
+        &DecodingKey::from_secret(state.config().auth.jwt_secret.as_bytes())?,
         &validation,
     )
     .map(|data| data.claims)
@@ -2012,7 +2012,7 @@ pub fn verify_token(token: &str, jwt_secret: &str) -> Result<AccessClaims> {
     validation.validate_exp = true;
     decode::<AccessClaims>(
         token,
-        &DecodingKey::from_secret(jwt_secret.as_bytes()),
+        &DecodingKey::from_secret(jwt_secret.as_bytes())?,
         &validation,
     )
     .map(|data| data.claims)

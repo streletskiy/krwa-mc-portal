@@ -531,7 +531,7 @@ mod tests {
     fn jsonwebtoken_errors_map_expired_signature_to_expired_token() {
         let token_error = jsonwebtoken::decode::<serde_json::Value>(
             "not-a-jwt",
-            &jsonwebtoken::DecodingKey::from_secret(b"secret"),
+            &jsonwebtoken::DecodingKey::from_secret(b"secret").expect("valid test key"),
             &jsonwebtoken::Validation::default(),
         )
         .unwrap_err();

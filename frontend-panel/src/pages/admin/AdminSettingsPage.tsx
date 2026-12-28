@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import {
 	type Dispatch,
 	useCallback,
@@ -1119,7 +1120,7 @@ function getSettingsGroupAction({
 	onOpenTestEmail: () => void;
 	onRotateYggdrasilSignatureKey: () => void;
 	rotatingYggdrasilKey: boolean;
-	t: (key: string, options?: Record<string, unknown>) => string;
+	t: TFunction;
 }) {
 	if (category === "mail.config") {
 		return (
@@ -2231,10 +2232,7 @@ function getMailTemplateCode(key: string) {
 	return key.replace(/^mail_template_/, "").replace(/_(subject|html)$/, "");
 }
 
-function formatMailTemplateGroupLabel(
-	templateCode: string,
-	t: (key: string, options?: Record<string, unknown>) => string,
-) {
+function formatMailTemplateGroupLabel(templateCode: string, t: TFunction) {
 	return translateOrFallback(
 		t,
 		`settings_mail_template_group_${templateCode}`,
@@ -2244,7 +2242,7 @@ function formatMailTemplateGroupLabel(
 
 function formatTemplateVariableGroupLabel(
 	group: TemplateVariableGroup,
-	t: (key: string, options?: Record<string, unknown>) => string,
+	t: TFunction,
 ) {
 	return translateOrFallback(
 		t,
@@ -2432,7 +2430,7 @@ function validateDraft(
 }
 
 function translateOrFallback(
-	t: (key: string, options?: Record<string, unknown>) => string,
+	t: TFunction,
 	key: string | undefined,
 	fallback: string,
 ) {
@@ -2449,11 +2447,7 @@ function humanizeKey(key: string) {
 		.join(" ");
 }
 
-function formatSubcategoryLabel(
-	root: string,
-	category: string,
-	t: (key: string, options?: Record<string, unknown>) => string,
-) {
+function formatSubcategoryLabel(root: string, category: string, t: TFunction) {
 	return translateOrFallback(
 		t,
 		`settings_subcategory_${category.replaceAll(".", "_")}`,
@@ -2466,7 +2460,7 @@ function formatSubcategoryLabel(
 function formatSubcategoryDescription(
 	root: string,
 	category: string,
-	t: (key: string, options?: Record<string, unknown>) => string,
+	t: TFunction,
 ) {
 	return translateOrFallback(
 		t,

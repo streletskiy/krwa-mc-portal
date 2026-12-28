@@ -763,7 +763,7 @@ where
     encode(
         &Header::new(Algorithm::HS256),
         &ticket,
-        &EncodingKey::from_secret(state.config().auth.jwt_secret.as_bytes()),
+        &EncodingKey::from_secret(state.config().auth.jwt_secret.as_bytes())?,
     )
 }
 
@@ -779,7 +779,7 @@ where
     validation.required_spec_claims.clear();
     decode::<ForwardedTextureTicket>(
         ticket,
-        &DecodingKey::from_secret(state.config().auth.jwt_secret.as_bytes()),
+        &DecodingKey::from_secret(state.config().auth.jwt_secret.as_bytes())?,
         &validation,
     )
     .map(|data| data.claims)

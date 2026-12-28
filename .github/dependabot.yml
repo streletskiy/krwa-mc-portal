@@ -15,7 +15,13 @@ updates:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
       - dependency-name: argon2
-        versions: [">=0.6.0"]
+        versions: [">=0.7.0"]
+      - dependency-name: parking_lot
+        versions: [">=0.14.0"]
+      - dependency-name: sysinfo
+        versions: [">=0.41.0"]
+      - dependency-name: "tikv-jemalloc*"
+        versions: [">=0.9.0"]
       - dependency-name: jsonwebtoken
         update-types: ["version-update:semver-major"]
       - dependency-name: utoipa
@@ -23,13 +29,13 @@ updates:
       - dependency-name: utoipa-swagger-ui
         update-types: ["version-update:semver-major"]
       - dependency-name: base64
-        versions: [">=0.23.0"]
+        versions: [">=0.24.0"]
       - dependency-name: validator
-        versions: [">=0.21.0"]
+        versions: [">=0.22.0"]
       - dependency-name: actix-multipart
-        versions: [">=0.8.0"]
+        versions: [">=0.9.0"]
       - dependency-name: testcontainers
-        versions: [">=0.28.0"]
+        versions: [">=0.30.0"]
     open-pull-requests-limit: 10
 
   - package-ecosystem: bun

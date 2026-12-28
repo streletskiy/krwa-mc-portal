@@ -1,13 +1,11 @@
 //! Periodic process-level metrics updater.
 
 use crate::metrics::registry::{PROCESS_STARTED_AT, get_metrics};
-use std::sync::OnceLock;
 
 pub async fn system_metrics_updater_task(shutdown_token: tokio_util::sync::CancellationToken) {
-    use parking_lot::Mutex;
     use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
 
-    static SYSTEM: OnceLock<Mutex<System>> = OnceLock::new();
+    let mut system = None;
 
     let mut interval = tokio::time::interval(std::time::Duration::from_secs(15));
     loop {
@@ -27,8 +25,16 @@ pub async fn system_metrics_updater_task(shutdown_token: tokio_util::sync::Cance
 
         let update = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let pid = Pid::from_u32(std::process::id());
-            let sys_mutex = SYSTEM.get_or_init(|| Mutex::new(System::new()));
-            let mut sys = sys_mutex.lock();
+            let sys = match system.as_mut() {
+                Some(sys) => sys,
+                None => match System::new() {
+                    Ok(sys) => system.insert(sys),
+                    Err(error) => {
+                        tracing::warn!(%error, "process metrics unavailable, retrying on next tick");
+                        return;
+                    }
+                },
+            };
             sys.refresh_processes_specifics(
                 ProcessesToUpdate::Some(&[pid]),
                 true,

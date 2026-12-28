@@ -33,7 +33,8 @@ const TEST_BROWSER_ORIGIN: &str = "http://localhost:8080";
 fn decode_test_claims(token: &str) -> AccessClaims {
     jsonwebtoken::decode::<AccessClaims>(
         token,
-        &DecodingKey::from_secret(b"test-secret-key-for-integration-tests"),
+        &DecodingKey::from_secret(b"test-secret-key-for-integration-tests")
+            .expect("valid test key"),
         &Validation::new(jsonwebtoken::Algorithm::HS256),
     )
     .expect("test token should decode")
