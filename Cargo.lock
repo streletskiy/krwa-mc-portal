@@ -707,7 +707,7 @@ name = "aster-texture-renderer"
 version = "0.1.0"
 dependencies = [
  "image",
- "sysinfo 0.39.6",
+ "sysinfo",
 ]
 
 [[package]]
@@ -760,7 +760,7 @@ dependencies = [
  "serde_json",
  "sha1",
  "sha2 0.11.3",
- "sysinfo 0.40.5",
+ "sysinfo",
  "testcontainers",
  "tikv-jemalloc-ctl",
  "tikv-jemallocator",
@@ -6673,20 +6673,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.12",
-]
-
-[[package]]
-name = "sysinfo"
-version = "0.39.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2071df9448915b71c4fe6d25deaf1c22f12bd234f01540b77312bb8e41361e6"
-dependencies = [
- "libc",
- "memchr",
- "ntapi",
- "objc2-core-foundation",
- "objc2-io-kit",
- "windows",
 ]
 
 [[package]]

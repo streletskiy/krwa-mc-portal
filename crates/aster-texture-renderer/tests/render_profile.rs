@@ -481,7 +481,7 @@ struct RssSampler {
 impl RssSampler {
     fn new() -> Self {
         Self {
-            system: System::new(),
+            system: System::new().expect("process statistics required to measure memory growth"),
             pid: Pid::from_u32(std::process::id()),
         }
     }
